@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #1b2735 0%, #090a0f 65%);
+    color: #f1f1f1;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  /* Stars */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(2px 2px at 20% 30%, white, transparent),
+      radial-gradient(1px 1px at 80% 40%, white, transparent),
+      radial-gradient(1.5px 1.5px at 50% 70%, white, transparent),
+      radial-gradient(1px 1px at 10% 80%, white, transparent),
+      radial-gradient(2px 2px at 90% 20%, white, transparent);
+    opacity: 0.7;
+    z-index: 0;
+  }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    background: rgba(0,0,0,0.65);
+    margin: 10vh auto;
+    padding: 30px;
+    border-radius: 22px;
+    width: 92%;
+    max-width: 420px;
+    box-shadow: 0 0 40px rgba(255,255,255,0.15);
+    animation: fadeIn 1.6s ease;
+  }
+
+  h1 {
+    color: #ffcc70;
+    font-size: 2.1rem;
+    margin-bottom: 10px;
+  }
+
+  .name {
+    color: #ff5f7e;
+    font-weight: bold;
+  }
+
+  /* Language animation box */
+  .language-box {
+    height: 2.2em;
+    overflow: hidden;
+    margin: 18px 0;
+    font-size: 1.05rem;
+    position: relative;
+  }
+
+  .language-text {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+  }
+
+  .language-text.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  button {
+    margin-top: 18px;
+    padding: 11px 26px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 30px;
+    background: #ff5f7e;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #ff3f65;
+  }
+
+  /* Balloons */
+  .balloon {
+    position: absolute;
+    bottom: -160px;
+    width: 38px;
+    height: 52px;
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+  }
+
+  .balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 40px;
+    background: #ccc;
+    top: 52px;
+    left: 50%;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-135vh); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="apocalypse.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Happy 25th Birthday</h1>
+  <p>Dear <span class="name">Sanu</span></p>
+
+  <!-- Animated languages -->
+  <div class="language-box">
+    <div class="language-text active">Happy Birthday</div>
+    <div class="language-text">जन्मदिन मुबारक हो</div>
+    <div class="language-text">உங்களுக்கு பிறந்தநாள் வாழ்த்துக்கள்</div>
+    <div class="language-text">പിറന്നാൾ ആശംസകൾ</div>
+    <div class="language-text">జన్మదిన శుభాకాంక్షలు</div>
+    <div class="language-text">जन्मदिवसाच्या शुभेच्छा</div>
+    <div class="language-text">শুভ জন্মদিন</div>
+    <div class="language-text">Selamat Hari Jadi</div>
+    <div class="language-text">生日快乐</div>
+    <div class="language-text">お誕生日おめでとう</div>
+    <div class="language-text">생일 축하해요</div>
+    <div class="language-text">Joyeux anniversaire</div>
+    <div class="language-text">Herzlichen Glückwunsch</div>
+    <div class="language-text">Feliz cumpleaños</div>
+    <div class="language-text">Buon compleanno</div>
+    <div class="language-text">С днём рождения</div>
+    <div class="language-text">عيد ميلاد سعيد</div>
+    <div class="language-text">Doğum günün kutlu olsun</div>
+    <div class="language-text">Feliz aniversário</div>
+    <div class="language-text">สุขสันต์วันเกิด</div>
+    <div class="language-text">Selamat ulang tahun</div>
+    <div class="language-text">ജന്മദിനാശംസകൾ</div>
+    <div class="language-text">ജന്മദിനം ആശംസിക്കുന്നു</div>
+    <div class="language-text">Happy Birthday 🎂</div>
+  </div>
+
+  <button onclick="playMusic()">▶ Play Music</button>
+</div>
+
+<script>
+  function playMusic() {
+    document.getElementById("bgMusic").play();
+  }
+
+  // Language animation
+  const texts = document.querySelectorAll(".language-text");
+  let index = 0;
+
+  setInterval(() => {
+    texts[index].classList.remove("active");
+    index = (index + 1) % texts.length;
+    texts[index].classList.add("active");
+  }, 2000);
+
+  // Balloons
+  const colors = ["#ff5f7e", "#ffcc70", "#6bc5ff", "#9b7cff", "#4dd599"];
+
+  for (let i = 0; i < 22; i++) {
+    let balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+    balloon.style.animationDuration = (7 + Math.random() * 6) + "s";
+    document.body.appendChild(balloon);
+  }
+</script>
+
+</body>
+</html>
